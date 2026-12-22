@@ -6,7 +6,6 @@ import android.os.Bundle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.multipaz.context.initializeApplication
 import org.multipaz.util.Logger
 
 private const val TAG = "OAuthRedirectActivity"
@@ -24,7 +23,6 @@ class OAuthRedirectActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        initializeApplication(this.applicationContext)
 
         val url = intent.dataString
         if (url != null) {

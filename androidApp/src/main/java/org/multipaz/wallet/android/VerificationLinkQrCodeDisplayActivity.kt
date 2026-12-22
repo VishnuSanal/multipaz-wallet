@@ -31,13 +31,11 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import org.multipaz.compose.branding.Branding
 import org.multipaz.compose.qrcode.generateQrCode
-import org.multipaz.context.initializeApplication
 
 class VerificationLinkQrCodeDisplayActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        initializeApplication(this.applicationContext)
         enableEdgeToEdge()
 
         val layoutParams = window.attributes

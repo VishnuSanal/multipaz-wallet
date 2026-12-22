@@ -7,7 +7,6 @@ import android.os.Bundle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.multipaz.context.initializeApplication
 import org.multipaz.util.Logger
 
 private const val TAG = "PassImportActivity"
@@ -24,7 +23,6 @@ class PassImportActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        initializeApplication(this.applicationContext)
 
         val uri: Uri? = intent.data
             ?: intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)

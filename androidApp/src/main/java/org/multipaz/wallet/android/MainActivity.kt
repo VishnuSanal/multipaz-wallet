@@ -15,7 +15,6 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.coroutineScope
 import kotlinx.coroutines.launch
 import org.multipaz.nfc.handleUsbDeviceAttached
-import org.multipaz.context.initializeApplication
 import org.multipaz.util.Logger
 import org.multipaz.wallet.shared.BuildConfig
 
@@ -43,8 +42,6 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        initializeApplication(this.applicationContext)
 
         enableEdgeToEdge()
 

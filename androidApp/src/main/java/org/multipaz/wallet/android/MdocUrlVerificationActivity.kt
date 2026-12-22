@@ -25,7 +25,6 @@ import androidx.lifecycle.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.multipaz.compose.branding.Branding
-import org.multipaz.context.initializeApplication
 import org.multipaz.util.Logger
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
@@ -42,8 +41,6 @@ class MdocUrlVerificationActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         disableActivityTransitions()
         super.onCreate(savedInstanceState)
-
-        initializeApplication(this.applicationContext)
 
         enableEdgeToEdge()
         window.isNavigationBarContrastEnforced = false
