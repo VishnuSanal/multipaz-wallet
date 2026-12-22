@@ -581,11 +581,14 @@ class ViewModel {
                 },
                 onTelemetry: { _ in },
                 walletMetadata: nil,
-                sendErrorResponse: true,
+                // Error responses require a prompt that waits for the user to acknowledge the failure.
+                sendErrorResponse: false,
+                onBeforeSendErrorResponse: nil,
                 onErrorRedirectUri: { redirectUri in
                     errorRedirectUri = redirectUri
                 },
-                random: Crypto.shared.secureRandom
+                random: Crypto.shared.secureRandom,
+                httpTimeout: KotlinDurationCompanion.shared.fromSeconds(seconds: 30)
             )
             if let redirectUri = redirectUri, let url = URL(string: redirectUri) {
                 await UIApplication.shared.open(url)
