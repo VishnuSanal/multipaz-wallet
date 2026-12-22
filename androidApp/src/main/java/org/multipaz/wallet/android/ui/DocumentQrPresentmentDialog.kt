@@ -75,7 +75,7 @@ import org.multipaz.presentment.PresentmentSource
 import org.multipaz.presentment.PresentmentTelemetry
 import org.multipaz.presentment.classifyPresentmentException
 import org.multipaz.util.Logger
-import org.multipaz.util.UUID
+import kotlin.uuid.Uuid
 import org.multipaz.util.toBase64Url
 import org.multipaz.wallet.android.App
 import kotlin.time.Clock
@@ -213,7 +213,7 @@ private fun proximityPresentment(
             val transportOptions = MdocTransportOptions(
                 bleUseL2CAP = false,
             )
-            val bleUuid = UUID.randomUUID()
+            val bleUuid = Uuid.random()
             val connectionMethods = listOf(
                 MdocConnectionMethod.Ble.DirectL2capPeripheral(uuid = bleUuid),
                 MdocConnectionMethod.Ble.GattPeripheral(uuid = bleUuid),

@@ -90,7 +90,7 @@ import org.multipaz.nfc.NfcTagReader
 import org.multipaz.prompt.PromptModel
 import org.multipaz.securearea.SecureArea
 import org.multipaz.util.Logger
-import org.multipaz.util.UUID
+import kotlin.uuid.Uuid
 import org.multipaz.util.fromHex
 import org.multipaz.verification.Iso18013PresentmentRecord
 import org.multipaz.verification.PresentmentRecord
@@ -285,7 +285,7 @@ fun VerificationProximityTransferScreen(
                                 negotiatedHandoverConnectionMethods = if (nfcOnly) {
                                     emptyList()
                                 } else {
-                                    val bleUuid = UUID.randomUUID()
+                                    val bleUuid = Uuid.random()
                                     listOf(
                                         MdocConnectionMethod.Ble.DirectL2capCentral(uuid = bleUuid),
                                         MdocConnectionMethod.Ble.GattCentral(uuid = bleUuid),

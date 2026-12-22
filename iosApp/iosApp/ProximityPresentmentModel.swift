@@ -37,7 +37,7 @@ class ProximityPresentmentModel {
         let eDeviceKeyCurve = EcCurve.p256
         let transportFactory = MdocTransportFactoryDefault()
 
-        let bleUuid = UUID.companion.randomUUID(random: KotlinRandom.companion)
+        let bleUuid = KotlinUuid.companion.random()
         let connectionMethods: [MdocConnectionMethod] = [
             MdocConnectionMethod.BleDirectL2capPeripheral(
                 uuid: bleUuid,
