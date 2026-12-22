@@ -1,0 +1,82 @@
+name: Verify iOS on fork
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/ios-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    if: github.repository == 'VishnuSanal/multipaz-wallet'
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Configure the simulator build
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          cat > iosApp/DeveloperConfig.xcconfig <<'EOF'
+          DEVELOPMENT_TEAM =
+          LOCAL_BUNDLE_ID = org.multipaz.wallet.ci
+          APP_GROUP_ID = group.org.multipaz.wallet.ci
+          EOF
+
+      - name: Build the release XCFramework used by Package.swift
+        run: ./gradlew --no-daemon :shared:assembleSharedReleaseXCFramework --stacktrace
+
+      - name: Select an available iPhone running iOS 26.1 or later
+        run: |
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import json
+          import subprocess
+
+          devices = json.loads(subprocess.check_output(
+              ["xcrun", "simctl", "list", "devices", "available", "--json"]
+          ))["devices"]
+          candidates = []
+          for runtime, phones in devices.items():
+              if ".iOS-" not in runtime:
+                  continue
+              version = tuple(map(int, runtime.split(".iOS-")[1].split("-")))
+              for phone in phones:
+                  if version >= (26, 1) and phone["name"].startswith("iPhone"):
+                      candidates.append((version, phone["udid"]))
+          if not candidates:
+              raise SystemExit("No compatible iPhone simulator found")
+          print(f"SIMULATOR_ID={max(candidates)[1]}")
+          PY
+
+      - name: Build the wallet and run unit and UI tests
+        run: |
+          xcodebuild \
+            -project iosApp/iosApp.xcodeproj \
+            -scheme iosApp \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -parallel-testing-enabled NO \
+            -resultBundlePath "$RUNNER_TEMP/ios-check.xcresult" \
+            build test
+
+      - name: Upload Xcode results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-check-results
+          path: ${{ runner.temp }}/ios-check.xcresult
+          if-no-files-found: ignore
+          retention-days: 3
