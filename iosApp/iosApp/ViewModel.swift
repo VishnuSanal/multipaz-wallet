@@ -458,6 +458,8 @@ class ViewModel {
         let longfellow = LongfellowZkSystem()
         longfellow.addDefaultCircuits()
         zkSystemRepository.add(zkSystem: longfellow)
+        let transactionDataRendererRepository = TransactionDataRendererRepository()
+        transactionDataRendererRepository.addDefaultSwiftUiRenderers()
         let source = SimplePresentmentSource.companion.create(
             documentStore: documentStore,
             documentTypeRepository: documentTypeRepository,
@@ -490,6 +492,7 @@ class ViewModel {
                 }
                 return nil
             },
+            transactionDataRendererRepository: transactionDataRendererRepository,
             showConsentPromptFn: { requester, trustedRequesterIdentity, presentmentData, preselectedDocuments, onDocumentsInFocus in
                 return try! await promptModelRequestConsent(
                     requester: requester,
@@ -499,6 +502,7 @@ class ViewModel {
                     onDocumentsInFocus: { documents in
                         onDocumentsInFocus(documents)
                     },
+                    transactionDataRendererRepository: transactionDataRendererRepository,
                     consentOptions: ConsentOptions(
                         showRequestInDetails: BuildConfig.shared.DEVELOPER_MODE_AVAILABLE && self.settings.devMode
                     )
